@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- import bootstrap js and css -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+    integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
+    integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y"
+    crossorigin="anonymous"></script>
+
+  <!-- import my script ALWAYS BEFORE ALPINE-->
+  <script src='myscript.js'></script>
+
+  <!-- Alpine.js -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+  <!-- HTMX -->
+  <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+
+</head>
+<body x-data>
+  <div class="container mt-5">
+    <!-- set div to change layout easily -->
+
+    <!-- add button to open offcanvas  -->
+    <a href="#" data-bs-toggle="offcanvas" data-bs-target="#offcanvasResponsive" aria controls="offcanvasResponsive">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="black">
+        <path fill-rule="evenodd"
+          d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"/>
+      </svg>
+    </a>
+    <!-- end button  -->
+
+    <!-- add hidden div to store vale for fetch -->
+    <div class="mb-3" id="hidden" style="display: none"> </div>
+    </div>
+
+    <!-- Adding offcanvas  out of container-->
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasResponsive"
+      aria-labelledby="offcanvasResponsiveLabel" data-bs-theme="dark">
+
+      <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="offcanvasResponsiveLabel">Test DueTorri</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#offcanvasResponsive"
+          aria-label="Close"></button>
+      </div>
+
+      <div class="offcanvas-body">
+        <a class="icon-link link-light link-opacity-75 link-offset-2 link-underline link-underline-opacity-0 link-opacity-50-hover icon-link-hover" 
+          style="--bs-icon-link-transform: translate3d(0, -.125rem, 0);" href="#" id="oc_mov" 
+          hx-get="showmov/esporta_mov.html"
+              hx-target="#hidden"
+              hx-swap="innerHTML"
+              @click="document.getElementById('hidden').style.display = 'block';">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-circle-fill" viewBox="0 0 16 16">
+            <circle cx="8" cy="8" r="4"/>
+          </svg>
+               Mostra movimenti</a>
+
+        <br>
+        <br>
+        <!--
+        <a class="link-light link-opacity-75 link-offset-2 link-underline link-underline-opacity-0 link-opacity-50-hover" href="#" id="oc_mov" 
+          hx-get="v1.0/index_2.html"
+              hx-target="#hidden"
+              hx-swap="innerHTML"
+              @click="document.getElementById('hidden').style.display = 'block';">
+          Aggiungi movimenti
+        </a>
+        -->
+        <a class="icon-link link-light link-opacity-75 link-offset-2 link-underline link-underline-opacity-0 link-opacity-50-hover icon-link-hover" 
+          style="--bs-icon-link-transform: translate3d(0, -.125rem, 0);" href="#" id="oc_mov" 
+          hx-get="showmov/add_mov.html"
+              hx-target="#hidden"
+              hx-swap="innerHTML"
+              @click="document.getElementById('hidden').style.display = 'block';">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-circle-fill" viewBox="0 0 16 16">
+            <circle cx="8" cy="8" r="4"/>
+          </svg>
+          Aggiungi movimenti
+        </a>
+
+      </div>
+
+
+    <!-- end offcanvas  -->
+  </div>
+</body>
+
+</html>

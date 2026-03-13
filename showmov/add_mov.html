@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="it">
+<html>
+
+<head>
+  <meta charset="UTF-8">
+</head>
+
+<body>
+  <div class="container mt-5">
+    <!-- set div to change layout easily -->
+    <div class="d-flex justify-content-between align-items-center mb-3 p-2 gap-2">
+
+      <!-- add first input  -->
+      <div class="input-group input-group-sm mb-3" x-data>
+        <div class="input-group-prepend">
+          <span class="input-group-text" id="inputGroup-sizing-sm">Tot. Etichette</span>
+        </div>
+        <input type="text" class="form-control" id="input1" aria-label="Small" aria-describedby="inputGroup-sizing-sm" x-model="$store.sharedvals_mov.input_qta">
+      </div>
+      <!-- end input 1 -->
+
+      <!-- add dropdown  -->
+      <div class="input-group mb-3" id="drop" data-target-input="#input-dropdown1" x-data="mydropdownfun()">
+        <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Segno Mov.</button>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="#"  @click="$store.sharedvals_mov.input_segno=$el.text" >+</a></li>
+          <li><a class="dropdown-item" href="#" @click="$store.sharedvals_mov.input_segno=$el.text">-</a></li>
+          <!-- @click="updateValue('input-dropdown1','-')" -->
+        </ul>
+        <input type="text" class="form-control" aria-label="Text input with dropdown button" id="input-dropdown1" x-model="$store.sharedvals_mov.input_segno" readonly>
+      </div>
+      <!-- end dropdown  -->
+
+      <!-- add dropdown  -->
+      <div class="input-group mb-3" id="drop2" data-target-input="#input-dropdown2" x-data>
+        <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown"
+          aria-expanded="false">Articolo</button>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="#" @click="$store.sharedvals_mov.input_art=$el.text">articolo 1</a></li>
+          <li><a class="dropdown-item" href="#"
+  @click="$store.sharedvals_mov.input_art=$el.text">articolo 2</a></li>
+        </ul>
+        <input type="text" class="form-control" aria-label="Text input with dropdown button" id="input-dropdown2" x-model="$store.sharedvals_mov.input_art"
+          readonly>
+      </div>
+      <!-- end dropdown  -->
+    </div>
+
+    <!-- add div to manage space between buttons -->
+    <div class="d-flex justify-content-between align-items-center mb-3 p-2 gap-2">
+
+      <!-- add div to separate between buttons -->
+      <div class="d-flex align-items-left mb-1 p-2 gap-1" x-data="mybtn3()">
+        <!-- add button 1 -->
+        <button class="btn btn-success mb-3" d="btn1" @click="testprint2console()"> Aggiungi movimento </button>
+
+        <div class="d-flex align-items-left mb-1 p-2 gap-1">
+          <!-- add explaining popover button  -->
+          <a href="#" data-bs-container="body" data-bs-toggle="popover" data-bs-placement="right"
+            data-bs-content="Aggiungi movimento delle etichette per l'articolo scelto per la quantità inserita">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+              class="bi bi-info-circle-fill" viewBox="0 0 16 16">
+              <path
+                d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2" />
+            </svg>
+          </a>
+        </div>
+
+      </div>
+
+      <!-- add div to separate between buttons -->
+      <div class="d-flex align-items-left mb-1 p-2 gap-1" x-data="myalert()">
+        <!-- add button 2 -->
+        <button class="btn btn-success mb-3" d="btn_giacenza" @click="createAlert('Valore inserito correttamente','','success')"> Estrai giacenza </button>
+
+        <div class="d-flex align-items-left mb-1 p-2 gap-1">
+          <!-- add explaining popover button  -->
+          <a href="#" data-bs-container="body" data-bs-toggle="popover" data-bs-placement="right"
+            data-bs-content="Estrai giacenza. Se l'articolo è valorizzato si estrae solo la giacenza dell'articolo scelto">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+              class="bi bi-info-circle-fill" viewBox="0 0 16 16">
+              <path
+                d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2" />
+            </svg>
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- display spinner and text  -->
+    <div class="mb-3" id="load"></div>
+    <div class="spinner-border" role="status" id="loader" style="display: none">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+    <!-- end spinner  -->
+
+    <!-- alert block to display if error input etichette,dinamically created with js -->
+    <div class="mb-3" id="hidden_alert">
+    </div>
+    <!-- end alert -->
+
+    <div class="mb-3" id="hidden" style="display: none"> 
+    </div>
+
+    <!-- the input type="text" is used to contain text-->
+  </div>
+  <div class="container mt-3" id="cont">
+  </div>
+  <script>
+
+    //adding popover function
+    document.querySelectorAll('[data-bs-toggle="popover"]').forEach(el => new bootstrap.Popover(el));
+  </script>
+</body>
+
+</html>

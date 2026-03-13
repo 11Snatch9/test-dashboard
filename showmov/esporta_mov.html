@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- import bootstrap js and css -->
+
+</head>
+<body x-data>
+  <br>
+  <h2>Esporta Movimenti</h2>
+  <div class="container mt-5">
+    <!-- set div to change layout easily -->
+
+    <!-- add div to store items in line -->
+    <div class="row g-3">
+   <!-- <div class="d-flex justify-content-between align-items-center mb-3 p-2 gap-2"> -->
+
+    <!-- add another div to store items in line -->
+    <div class="col-12 col-md-4">
+
+    <!-- input (articolo) -->
+    <div class="input-group input-group-sm mb-3" 
+         x-data="mytext1()"> <!-- factory function called as an pseudo ambient -->
+      <div class="input-group-prepend">
+        <span class="input-group-text">Articolo</span>
+      </div>
+      <input type="text"
+             class="form-control"
+             x-ref="input_art"
+             x-model="input_art"
+             id="input_art"
+             @input="changeStruttura(input_art)"
+             :class="isInvalid ? 'is-invalid' : ''"
+             :aria-describedby="isInvalid ? 'validationFeedback' : null">
+                <!-- add change structure (blocked) -->
+                <div id="validationFeedback"
+                     class="invalid-feedback"
+                     x-show="isInvalid"> 
+                  <!-- the tag uses the isinvalid in the x-data as a boolean to check, impressive 
+                  must be in the same div class (due to the x-data in the div) i guess -->
+                    Non trovato
+                </div>
+    </div>
+    </div>
+    <!-- end input -->
+
+    <div class="col-12 col-md-4">
+    <!-- input (cliente) -->
+    <div class="input-group input-group-sm mb-3" x-data='myinput()'> <!-- factory function called as an pseudo ambient -->
+      <div class="input-group-prepend">
+        <span class="input-group-text">Cliente</span>
+      </div>
+      <input type="text"
+             class="form-control" 
+        x-model="$store.sharedvals.input_cli">
+     <!--   @input="changeValue($store.sharedvals.input_cli, 'input_cli')"> -->
+      </div>
+    </div>
+    <!-- end input -->
+
+    <div class="col-12 col-md-4">
+    <!-- input (cliente) -->
+    <div class="input-group input-group-sm mb-3" x-data> <!-- factory function called as an pseudo ambient -->
+      <div class="input-group-prepend">
+        <span class="input-group-text">Fornitore</span>
+      </div>
+      <input type="text"
+             class="form-control" 
+        x-model="$store.sharedvals.input_forn">
+        <!-- @input="changeValue($store.sharedvals.input_forn, 'input_forn')"> -->
+      </div>
+    </div>
+    <!-- end input -->
+
+    <!-- input (ordine) -->
+    <div class="col-12 col-md-4">
+      <div class="input-group input-group-sm mb-3" x-data>
+        <div class="input-group-prepend">
+          <span class="input-group-text" id="inputGroup-sizing-sm">Ordine</span>
+        </div>
+        <input type="text" class="form-control" id="input3" x-model="$store.sharedvals.input_ordine">
+      </div>
+    </div>
+    <!-- end input -->
+
+
+    <!-- input (lista) -->
+    <div class="col-12 col-md-4">
+      <div class="input-group input-group-sm mb-3" x-data>
+        <div class="input-group-prepend">
+          <span class="input-group-text" id="inputGroup-sizing-sm">Lista</span>
+        </div>
+        <input type="text" class="form-control" id="input3" x-model="$store.sharedvals.input_lista">
+      </div>
+    </div>
+    <!-- end input -->
+
+    <!-- input (lotto) -->
+    <div class="col-12 col-md-4">
+      <div class="input-group input-group-sm mb-3" x-data>
+        <div class="input-group-prepend">
+          <span class="input-group-text" id="inputGroup-sizing-sm">Lotto</span>
+        </div>
+        <input type="text" class="form-control" id="input3" x-model="$store.sharedvals.input_lotto">
+      </div>
+    </div>
+    <!-- end input -->
+
+      <!-- input (data 2) -->
+      <div class="input-group input-group-sm mb-3" x-data>
+        <div class="input-group-prepend">
+          <span class="input-group-text" id="inputGroup-sizing-sm">Data inizio mov </span>
+        </div>
+        <input type="date" class="form-control" id="input2" x-model="$store.sharedvals.input_datada">
+      </div>
+      <!-- end input -->
+
+      <!-- input (data 3) -->
+      <div class="input-group input-group-sm mb-3" x-data>
+        <div class="input-group-prepend">
+          <span class="input-group-text" id="inputGroup-sizing-sm">Data fine mov</span>
+        </div>
+        <input type="date" class="form-control" id="input3" x-model="$store.sharedvals.input_dataa">
+      </div>
+      <!-- end input -->
+
+    </div>
+    <!-- Bottone che apre l’offcanvas e carica un frammento dinamico -->
+    <div x-data="mybtn2()">
+      <button class="btn btn-primary" @click="testprint2console()"> test button</button>
+    </div>
+    <!-- collapse to add more filters -->
+
+    <div>
+      <p class="d-inline-flex gap-1">
+        <button class="btn btn-primary" 
+          type="button"  
+          x-data="mybtn1()"  
+          data-bs-toggle="collapse" 
+          data-bs-target="#collapseExample" 
+          aria-expanded="false" 
+          aria-controls="collapseExample" 
+          x-init="console.log('montato!')" 
+          @click="updateTextLabel($el, 'Nascondi filtri aggiuntivi', 'Mostra filtri aggiuntivi')">
+          Mostra filtri aggiuntivi
+        </button>
+      </p>
+    </div>
+
+    <!-- alert block to display if error input etichette,dinamically created with js -->
+    <div class="mb-3" id="hidden_alert">
+    </div>
+    <!-- end alert -->
+
+    <!-- collapse for added filters -->
+    <div class="collapse" id="collapseExample">
+      <div class="mb-3">
+
+        <!-- input (causale) -->
+        <div class="input-group input-group-sm mb-3" x-data>
+          <div class="input-group-prepend">
+            <span class="input-group-text" id="inputGroup-sizing-sm">Causale</span>
+          </div>
+          <input type="text" class="form-control" id="input4" x-model="$store.sharedvals.input_causale">
+        </div>
+        <!-- end input -->
+
+        <!-- input (segno) -->
+        <div class="input-group input-group-sm mb-3" x-data>
+          <div class="input-group-prepend">
+            <span class="input-group-text" id="inputGroup-sizing-sm">Segno</span>
+          </div>
+          <input type="text" class="form-control" id="input5" x-model="$store.sharedvals.input_segno">
+        </div>
+        <!-- end input -->
+
+        <!-- input (qta1) -->
+        <div class="input-group input-group-sm mb-3" x-data>
+          <div class="input-group-prepend">
+            <span class="input-group-text" id="inputGroup-sizing-sm">Qta da</span>
+          </div>
+          <input type="text" class="form-control" id="input6" x-model="$store.sharedvals.input_qtada">
+        </div>
+        <!-- end input -->
+
+        <!-- input (qta2) -->
+        <div class="input-group input-group-sm mb-3" x-data>
+          <div class="input-group-prepend">
+            <span class="input-group-text" id="inputGroup-sizing-sm">Qta a</span>
+          </div>
+          <input type="text" class="form-control" id="input7" x-model="$store.sharedvals.input_qtaa">
+        </div>
+        <!-- end input -->
+
+      </div>
+    </div>
+    <!-- end collapse -->
+
+  </div>
+</body>
+</html>
